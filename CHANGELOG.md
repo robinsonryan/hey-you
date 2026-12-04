@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-03
+
+### Added
+- **The party shape, for applications that have Pact.** `resources/pact/shapes/party.yaml`
+  states the party contract once — fields, labels, help, the list and query contract —
+  and the service provider hands it to Pact under the `hey-you` namespace when
+  `robinsonryan/pact` is installed. An application extends `hey-you::party` instead of
+  restating parties in a form request, a resource and a TypeScript interface. A nullable
+  field is also optional on input. hey-you still does not require Pact; without it
+  nothing is registered.
+
+### Upgrading
+- Nothing to migrate. A minor release under caret-on-zero because an application that
+  has Pact now gets a `hey-you::party` shape registered at boot; one that already
+  registers its own shape under the `hey-you` namespace should check for a clash.
+  Consumers constrained to `^0.2` (vendor) need `^0.2.2 || ^0.3.0` to take it.
+
 ## [0.2.3] - 2026-12-03
 
 ### Added
