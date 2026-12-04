@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-03
+
+### Added
+- **`heyyou.partyable_key_type` — store `partyable_id` as a native `uuid`.** An
+  application whose every `Contactable` model is uuid-keyed can set it to `'uuid'`:
+  the parties migration then creates a `uuid` column and the `Contactable` relations
+  cast the consumer key to `uuid` in `has()` / `whereHas()`. Before this, an app that
+  published the migration with a uuid `partyable_id` (AFWD did) had every existence
+  query fail with `operator does not exist: character varying = uuid`, because the
+  relations always cast the consumer key to `varchar`. The default stays `'string'`
+  (varchar), so the emitted SQL and schema are unchanged for existing consumers and
+  integer-keyed models keep working. An unknown value throws a `ValueError` rather than
+  guessing a cast.
+
 ## [0.2.2] - 2026-09-15
 
 ### Removed

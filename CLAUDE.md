@@ -341,14 +341,18 @@ The trait supplies three relations. All of them go through custom relation class
 
 Two reasons they are not the stock relations, and both are load-bearing:
 
-1. **`partyable_id` is a `varchar`**, because the package's own keys are UUID7.
-   PostgreSQL will not compare it to a consumer's `bigint` key — nor to a native
-   `uuid` key, which is the trap: `getKeyType()` reports `'string'` for a `uuid`
-   column exactly as for a `varchar` one, so "the key is a string in PHP" is not
-   the same question as "PostgreSQL will compare these two column types." Both
-   sides are coerced via `Relations\Concerns\CoercesConsumerKeyToText` — bound
-   values stringified, correlated columns wrapped in `cast(... as varchar)`
-   [T: tests/Unit/Traits/ContactableIntegerKeyTest.php].
+1. **`partyable_id`'s type is configured, not inferred.** By default it is a
+   `varchar` holding any consumer's key; `heyyou.partyable_key_type = 'uuid'`
+   makes it a native `uuid` for apps whose every Contactable model is
+   uuid-keyed (`Support\PartyableKeyType`, read by the parties migration and the
+   relations alike). PostgreSQL compares a column only to its own type — no
+   `varchar = bigint`, no `varchar = uuid`, no `uuid = varchar` — and
+   `getKeyType()` reports `'string'` for a `uuid` column exactly as for a
+   `varchar` one, so the model cannot say which cast is needed. Both sides are
+   coerced via `Relations\Concerns\CoercesConsumerKeyToText` — bound values
+   stringified, correlated consumer columns wrapped in `cast(... as <type>)`
+   [T: tests/Unit/Traits/ContactableIntegerKeyTest.php,
+   tests/Unit/Traits/ContactableUuidPartyableIdTest.php].
 2. **`PartyHasManyThrough` constrains `partyable_type` in `addConstraints()`**,
    not at the call site. Two integer-keyed consumer types both start at id 1, so
    without it a `User` reads a `Company`'s contact points. Putting it in the

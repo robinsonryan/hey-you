@@ -94,6 +94,23 @@ Nothing is required of you — `use Contactable;` on a `$table->id()` model and
 reads, eager loads, `has('party')` / `whereHas('party')`, and the automatic
 party lifecycle all behave the same as on a UUID-keyed model.
 
+### A native `uuid` partyable_id
+
+If every `Contactable` model in your application has a uuid primary key, you
+can store `partyable_id` as a native `uuid` column instead of a varchar — the
+type your own foreign keys already use. Set it before migrating:
+
+```php
+// config/heyyou.php
+'partyable_key_type' => 'uuid',
+```
+
+The parties migration then creates a `uuid` column, and the relations cast a
+consumer key to `uuid` rather than `varchar` in `has()` / `whereHas()`. The
+setting and the column must agree: PostgreSQL has no operator between `uuid` and
+`character varying`, so a uuid column with the setting left at `'string'` fails every
+existence query. An integer-keyed model cannot use a uuid column.
+
 ## Table Prefix
 
 By default, all tables use the `heyyou_` prefix. To change or disable:
