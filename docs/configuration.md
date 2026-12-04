@@ -28,6 +28,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Partyable Key Type
+    |--------------------------------------------------------------------------
+    |
+    | The column type of heyyou_parties.partyable_id: 'string' or 'uuid'.
+    |
+    */
+    'partyable_key_type' => 'string',
+
+    /*
+    |--------------------------------------------------------------------------
     | Registries
     |--------------------------------------------------------------------------
     |
@@ -201,6 +211,24 @@ All package tables are prefixed with this value. To disable:
 ```
 
 **Note:** Changing the prefix after running migrations requires manual table renaming.
+
+### Partyable Key Type
+
+```php
+'partyable_key_type' => 'string', // or 'uuid'
+```
+
+The column type of `heyyou_parties.partyable_id`, which holds each `Contactable`
+model's key. `'string'` (the default) is a varchar that holds any key shape,
+integer or uuid. `'uuid'` is a native uuid column, for an application whose every
+`Contactable` model has a uuid key.
+
+The parties migration builds the column from this value, and the `Contactable`
+relations cast a consumer key to the same type in `has()` / `whereHas()`, so set
+it before migrating and keep it in step with the column. PostgreSQL has no operator
+between `uuid` and `character varying`: a mismatch fails every existence query. Any
+other value throws a `ValueError`. See the
+[Installation Guide](installation.md#a-native-uuid-partyable_id).
 
 ### Primary Keys
 

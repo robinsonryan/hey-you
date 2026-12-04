@@ -17,6 +17,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Partyable Key Type
+    |--------------------------------------------------------------------------
+    |
+    | The column type of heyyou_parties.partyable_id, which holds the key of
+    | each Contactable model. 'string' (varchar) holds any key shape. 'uuid'
+    | is a native uuid column, for an application whose every Contactable
+    | model has a uuid key. The parties migration and the Contactable
+    | relations both read this, so set it before migrating and keep it in
+    | step with the column — PostgreSQL will not compare uuid to varchar.
+    |
+    */
+    'partyable_key_type' => 'string',
+
+    /*
+    |--------------------------------------------------------------------------
     | Registries
     |--------------------------------------------------------------------------
     |
